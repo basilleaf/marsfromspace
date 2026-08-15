@@ -22,8 +22,9 @@ jQuery(function($) {
         return false;
     }
 
-	$(document).scroll(function() {
-		if ( (window.innerHeight + window.scrollY) >= $(document).height()*0.75) {
+	$(window).scroll(function() {
+		var scrollY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+		if ( (window.innerHeight + scrollY) >= $(document).height()*0.75) {
 			if (count > total) {
                 if (!the_end_msg) {
                     the_end_msg = true;
@@ -33,7 +34,7 @@ jQuery(function($) {
 			}else {
                 time_now = new Date() / 1000;
                 if( ( (time_now - time_last_load) > 5.0) ||
-                    ((window.innerHeight + window.scrollY) === $(document).height()) ) {
+                    ((window.innerHeight + scrollY) >= $(document).height()) ) {
                     // either 10 seconds have gone by or user is sitting at bottom of page
                     time_last_load = time_now;
                     loadArticle(count);
